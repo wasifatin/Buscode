@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource/noto-sans-bengali/400.css";
+@import "@fontsource/noto-sans-bengali/500.css";
+@import "@fontsource/noto-sans-bengali/600.css";
+@import "@fontsource/noto-sans-bengali/700.css";
+@import "./animations.css";
+
+@theme {
+  --font-sans: "Geist Variable", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-space-950: #07110e;
+  --color-space-900: #0b1713;
+  --color-space-800: #10221b;
+  --color-space-700: #152c23;
+  --color-emerald-400: #35d6a0;
+  --color-emerald-300: #83e8c0;
+  --color-text-primary: #f1f7f3;
+  --color-text-secondary: #9cafa5;
+  --color-coral-400: #e57a6d;
+  --color-amber-400: #e5b567;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-main: #07110e;
+  --bg-secondary: #0b1713;
+  --bg-elevated: #10221b;
+  --accent-primary: #35d6a0;
+  --accent-secondary: #83e8c0;
+  --text-main: #f1f7f3;
+  --text-muted: #9cafa5;
+  --border-subtle: rgba(150, 190, 170, 0.14);
+  --border-active: rgba(53, 214, 160, 0.42);
+  --error-coral: #e57a6d;
+  --warning-amber: #e5b567;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.bg-telemetry-grid {
+  background-image:
+    linear-gradient(to right, rgba(150, 190, 170, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(150, 190, 170, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.surface-panel {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.surface-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.surface-glass {
+  background-color: rgba(11, 23, 19, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+}
+
+.emerald-glow {
+  box-shadow: 0 0 36px -12px rgba(53, 214, 160, 0.28);
+}
+
+.font-bengali-aware {
+  line-height: 1.65;
+}
